@@ -1,10 +1,32 @@
+import Image from "next/image";
+
 export default function Home() {
 	return (
-		<div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-			<main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-				<h1 className="text-3xl font-sans">ITS WORKING</h1>
-				<h1 className="text-3xl font-mono">ITS WORKING</h1>
-			</main>
+		<div className="grid grid-cols-2 min-h-screen">
+			<div className="h-[70%] w-full flex justify-start">
+				<Image
+					src={
+						"https://personal-static-files-cdn.fra1.cdn.digitaloceanspaces.com/TOBIS/Steel%20Mugs%20Minimalistic%20Mockup.jpg"
+					}
+					alt="test"
+					width={500}
+					height={500}
+					className="w-full h-full object-cover"
+					priority
+				/>
+			</div>
+			<div className="h-[70%] w-full flex justify-start">
+				<Image
+					src={
+						"https://personal-static-files-cdn.fra1.cdn.digitaloceanspaces.com/TOBIS/Steel%20Mugs%20Minimalistic%20Mockup.jpg"
+					}
+					alt="test"
+					width={500}
+					height={500}
+					className="w-full h-full object-cover"
+					priority
+				/>
+			</div>
 		</div>
 	);
 }
