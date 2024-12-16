@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { archivo } from "@/app/ui/fonts";
-import { NavBar } from "@/app/ui/sidenav";
+import { NavBar } from "@/app/ui/nav-header";
 import "@/app/ui/globals.css";
 
 export const metadata: Metadata = {
@@ -17,6 +17,7 @@ export default function RootLayout({
 		<html lang="en">
 			<body className="antialiased font-sans">
 				<NavBar />
+				<div className="h-[85px]" /> {/* nav filler */}
 				<div className={archivo.className}>{children}</div>
 			</body>
 		</html>
