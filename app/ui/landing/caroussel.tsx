@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 
-const tests = [
+const itemsDescriptions = [
 	{
 		title: "ILLUSIVE MADNESS",
 		description: "Check out the new Illusive Madness collection",
@@ -29,7 +29,7 @@ const tests = [
 	},
 ];
 
-export function Carrousel() {
+export function Caroussel() {
 	return (
 		<div className="w-full h-full flex justify-center items-center">
 			<Carousel
@@ -50,9 +50,9 @@ export function Carrousel() {
 							</div>
 							<div className="mt-28 text-center">
 								<h3 className="text-xl font-semibold mb-2">
-									{tests[index].title}
+									{itemsDescriptions[index].title}
 								</h3>
-								<p className="mb-4">{tests[index].description}</p>
+								<p className="mb-4">{itemsDescriptions[index].description}</p>
 								<a
 									href="/shop"
 									className="border border-b-1 border-x-0 border-t-0 border-black hover:border-b-2"

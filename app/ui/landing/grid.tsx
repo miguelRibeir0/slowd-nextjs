@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Carrousel } from "@/app/ui/landing/carrousel";
+import { Caroussel } from "@/app/ui/landing/caroussel";
 
 export function Grid() {
 	return (
@@ -30,7 +30,7 @@ export function Grid() {
 				/>
 			</div>
 			<div className="h-[800px] w-full flex justify-start">
-				<Carrousel />
+				<Caroussel />
 			</div>
 			<div className="h-[800px] w-full flex justify-start">
 				<Image
