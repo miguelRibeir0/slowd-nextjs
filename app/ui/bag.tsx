@@ -1,12 +1,18 @@
+import React from "react";
+
 interface BagProps {
 	isBagOpen: boolean;
 }
 
-export function Bag({ isBagOpen }: BagProps) {
+export const Bag = React.forwardRef<HTMLDivElement, BagProps>(function Bag(
+	{ isBagOpen },
+	ref,
+) {
 	return (
 		<div
-			className={`h-screen w-[400px] bg-white fixed top-0 -right-[400px] -z-10 p-7 font-semibold transition-all ease-in-out duration-300 ${
-				isBagOpen ? "right-[0px]" : "-right-[400px]"
+			ref={ref}
+			className={`h-screen w-[400px] bg-white fixed top-0 right-0 z-20 p-7 font-semibold transition-transform ease-in-out duration-300 ${
+				isBagOpen ? "translate-x-0" : "translate-x-full"
 			}`}
 		>
 			<h2 className="mt-20 text-xl font-bold italic">Your Items</h2>
@@ -30,4 +36,4 @@ export function Bag({ isBagOpen }: BagProps) {
 			</button>
 		</div>
 	);
-}
+});
