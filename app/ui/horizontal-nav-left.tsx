@@ -3,12 +3,13 @@ import Link from "next/link";
 
 interface HorizontalHeaderLeftProps {
 	isMenuOpen: boolean;
+	onClose: () => void;
 }
 
 export const HorizontalHeaderLeft = React.forwardRef<
 	HTMLDivElement,
 	HorizontalHeaderLeftProps
->(({ isMenuOpen }, ref) => {
+>(({ isMenuOpen, onClose }, ref) => {
 	return (
 		<div
 			ref={ref}
@@ -23,36 +24,54 @@ export const HorizontalHeaderLeft = React.forwardRef<
 			>
 				<ul className="mt-20 uppercase flex flex-col gap-y-3">
 					<li>
-						<Link href="/shop">New</Link>
+						<Link href="/shop" onClick={onClose}>
+							New
+						</Link>
 					</li>
 					<li>
-						<Link href="/shop">T-shirts</Link>
+						<Link href="/shop" onClick={onClose}>
+							T-shirts
+						</Link>
 					</li>
 					<li>
-						<Link href="/" className="opacity-30 cursor-not-allowed">
+						<Link
+							href="/"
+							className="opacity-30 cursor-not-allowed"
+							onClick={onClose}
+						>
 							Accessories
 						</Link>
 					</li>
 					<li>
-						<Link href="/" className="opacity-30 cursor-not-allowed">
+						<Link
+							href="/"
+							className="opacity-30 cursor-not-allowed"
+							onClick={onClose}
+						>
 							Combos
 						</Link>
 					</li>
 					<li>
-						<Link href="/shop" className="text-red-600">
+						<Link href="/shop" className="text-red-600" onClick={onClose}>
 							Summer Sale
 						</Link>
 					</li>
 					<li>
-						<Link href="/shop">All</Link>
+						<Link href="/shop" onClick={onClose}>
+							All
+						</Link>
 					</li>
 				</ul>
 				<ul className="mt-20 uppercase flex flex-col gap-y-3">
 					<li>
-						<Link href="/shop">Collection</Link>
+						<Link href="/shop" onClick={onClose}>
+							Collection
+						</Link>
 					</li>
 					<li>
-						<Link href="/shop">Stores</Link>
+						<Link href="/shop" onClick={onClose}>
+							Stores
+						</Link>
 					</li>
 				</ul>
 			</nav>

@@ -61,7 +61,15 @@ export function NavBar() {
 					</span>
 				</div>
 			</header>
-			<HorizontalHeaderLeft ref={menuRef} isMenuOpen={isMenuOpen} />
+			<HorizontalHeaderLeft
+				ref={menuRef}
+				isMenuOpen={isMenuOpen}
+				onClose={() =>
+					setTimeout(() => {
+						setIsMenuOpen(false);
+					}, 300)
+				}
+			/>
 			<Bag ref={bagRef} isBagOpen={isBagOpen} />
 		</>
 	);
