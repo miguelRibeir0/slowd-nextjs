@@ -6,7 +6,7 @@ export function Grid() {
 		<div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
 			<div className="h-[800px] w-full flex justify-start">
 				<video autoPlay loop muted playsInline className="object-cover w-full">
-					<source src="/test.mp4" type="video/mp4" />
+					<source src="/studio_video.mp4" type="video/mp4" />
 				</video>
 			</div>
 			<div className="h-[800px] w-full flex justify-start">

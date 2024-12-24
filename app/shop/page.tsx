@@ -1,7 +1,11 @@
 import { Filter } from "lucide-react";
-import { ShopItems } from "@/app/ui/shop/shop-items";
+import { ProductCard } from "@/app/ui/shop/shop-items";
+import { getProducts } from "@/lib/requests";
+import { Product } from "@/lib/definitions";
 
-export default function Shop() {
+export default async function Shop() {
+	const product = await getProducts();
+
 	return (
 		<div className="min-h-screen">
 			<section className="lg:mt-20 mt-10 w-full flex items-center justify-between border-[1px] border-black p-5 py-8">
@@ -13,7 +17,11 @@ export default function Shop() {
 				</span>
 			</section>
 			<section>
-				<ShopItems />
+				<div className="grid grid-cols-1 lg:grid-cols-2  xl:grid-cols-4 mb-20">
+					{product.map((product: Product) => (
+						<ProductCard key={product.id} product={product} />
+					))}
+				</div>
 			</section>
 		</div>
 	);

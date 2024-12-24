@@ -45,10 +45,13 @@ export function Caroussel() {
 						<CarouselItem key={index}>
 							<div className="p-1">
 								<div className="h-96 flex items-center justify-center">
-									<img src={`item-${index}.png`} alt="carrousel item" />
+									<img
+										src={`/carousel/item-${index}.png`}
+										alt="carrousel item"
+									/>
 								</div>
 							</div>
-							<div className="mt-28 text-center">
+							<div className="mt-7 lg:mt-20 text-center">
 								<h3 className="text-xl font-semibold mb-2">
 									{itemsDescriptions[index].title}
 								</h3>
