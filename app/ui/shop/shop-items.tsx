@@ -17,7 +17,7 @@ export function ProductCard({ product }: ProductCardProps) {
 		>
 			<div>
 				<Link
-					href={`/shop/${product.name.toLowerCase().replace(/\s/g, "-")}-${
+					href={`/shop/${product.name.toLowerCase().replace(/\s/g, "_")}-${
 						product.id
 					}`}
 					className="h-96 w-full flex items-center justify-center cursor-pointer"
