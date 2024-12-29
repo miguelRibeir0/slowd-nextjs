@@ -1,8 +1,6 @@
 "use client";
 
-import { useParams } from "next/navigation";
 import Image from "next/image";
-import { getSpecificProduct } from "@/lib/requests";
 import { Product } from "@/lib/definitions";
 import {
 	Accordion,
@@ -10,40 +8,39 @@ import {
 	AccordionItem,
 	AccordionTrigger,
 } from "@/components/ui/accordion";
-import { useEffect, useState } from "react";
 
-export function ItemCard() {
-	const params = useParams();
-	const [name, id] = (params.item_name as string).split("-");
-	const [product, setProduct] = useState<Product | null>(null);
-
-	useEffect(() => {
-		async function fetchProduct() {
-			try {
-				const data = await getSpecificProduct(Number(id));
-				setProduct(data[0]);
-			} catch (error) {
-				console.error(error);
-			}
-		}
-		fetchProduct();
-		console.log(product);
-	}, []);
-
+export function ItemCard({ requestedItem }: { requestedItem: Product }) {
 	return (
-		<div className="flex gap-x-20">
-			<div>
+		<div className="flex gap-x-20 mb-32">
+			<div className="h-[800px] overflow-y-scroll flex flex-col gap-y-5">
 				<Image
-					src={"/image-0.webp"}
-					width={400}
-					height={400}
+					src={requestedItem.image_url}
+					width={500}
+					height={500}
+					alt="product image"
+				/>
+				<Image
+					src={requestedItem.image_url_hover}
+					width={500}
+					height={500}
 					alt="product image"
 				/>
 			</div>
 
 			<div className="w-96">
-				<h1 className="text-4xl capitalize">{name.replace(/_/g, " ")}</h1>
-				<p>{product?.price}</p>
+				<h1 className="text-4xl font-bold italic mb-2 capitalize">
+					{requestedItem.name}
+				</h1>
+				<p className="text-lg">
+					{requestedItem.sale ? (
+						<span className="line-through mr-2 text-red-700">
+							{requestedItem.sale ? requestedItem.previous_price : ""} €
+						</span>
+					) : (
+						""
+					)}
+					{requestedItem.price} €
+				</p>
 				<div className="mt-10 flex flex-col gap-y-5">
 					<p>
 						Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ea ipsum
@@ -56,7 +53,7 @@ export function ItemCard() {
 							<AccordionItem value="item-1">
 								<AccordionTrigger>Sizing info</AccordionTrigger>
 								<AccordionContent>
-									Yes. It adheres to the WAI-ARIA design pattern.
+									[Sizing graphic would display here]
 								</AccordionContent>
 							</AccordionItem>
 						</Accordion>
@@ -64,10 +61,28 @@ export function ItemCard() {
 							<AccordionItem value="item-1">
 								<AccordionTrigger>Shipping info</AccordionTrigger>
 								<AccordionContent>
-									Yes. It adheres to the WAI-ARIA design pattern.
+									[Shipping info would display here]
 								</AccordionContent>
 							</AccordionItem>
 						</Accordion>
+					</div>
+					<div className="flex gap-x-10 items-center mt-10">
+						<div className="flex items-start gap-x-2">
+							<p>Quantity: </p>
+							<input
+								type="number"
+								min={1}
+								max={10}
+								defaultValue={1}
+								className="h-fit w-10 border-black border-b-[1px] text-center"
+							/>
+						</div>
+						<button
+							className="bg-black text-white py-2 px-4 rounded-md w-full hover:bg-gray-800"
+							type="button"
+						>
+							Add to cart
+						</button>
 					</div>
 				</div>
 			</div>

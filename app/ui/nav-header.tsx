@@ -49,7 +49,7 @@ export function NavBar() {
 				</div>
 				<div className="w-32 flex items-center justify-center">
 					<Link href="/">
-						<img src="slowd_logo.png" alt="brand logo" className="w-24" />
+						<img src="/slowd_logo.png" alt="brand logo" className="w-24" />
 					</Link>
 				</div>
 				<div className="w-32 font-semibold text-right">
