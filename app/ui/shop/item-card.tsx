@@ -11,8 +11,8 @@ import {
 
 export function ItemCard({ requestedItem }: { requestedItem: Product }) {
 	return (
-		<div className="flex gap-x-20 mb-32">
-			<div className="h-[650px] overflow-y-scroll flex flex-col gap-y-5">
+		<div className="flex flex-col w-full gap-x-20 lg:flex-row mb-16 lg:mb-32 justify-center">
+			<div className="h-[520px] lg:h-[650px] p-10 lg:p-0 overflow-y-scroll flex flex-col gap-y-5">
 				<Image
 					src={requestedItem.image_url}
 					width={400}
@@ -27,7 +27,7 @@ export function ItemCard({ requestedItem }: { requestedItem: Product }) {
 				/>
 			</div>
 
-			<div className="w-96">
+			<div className="w-full lg:w-96 p-10 lg:p-0">
 				<h1 className="text-4xl font-bold italic mb-2 capitalize">
 					{requestedItem.name}
 				</h1>
@@ -66,7 +66,7 @@ export function ItemCard({ requestedItem }: { requestedItem: Product }) {
 							</AccordionItem>
 						</Accordion>
 					</div>
-					<div className="flex gap-x-10 items-center mt-10">
+					<div className="flex flex-col lg:flex-row gap-x-10 lg:items-center lg:mt-10">
 						<div className="flex items-start gap-x-2">
 							<p>Quantity: </p>
 							<input
@@ -78,7 +78,7 @@ export function ItemCard({ requestedItem }: { requestedItem: Product }) {
 							/>
 						</div>
 						<button
-							className="bg-black text-white py-2 px-4 rounded-md w-full hover:bg-gray-800"
+							className="bg-black text-white py-2 px-4 rounded-md w-full hover:bg-gray-800 mt-10 lg:mt-0"
 							type="button"
 						>
 							Add to cart

@@ -11,7 +11,7 @@ export const Bag = React.forwardRef<HTMLDivElement, BagProps>(function Bag(
 	return (
 		<div
 			ref={ref}
-			className={`h-screen w-[400px] bg-white fixed top-0 right-0 z-20 p-7 font-semibold transition-transform ease-in-out duration-300 ${
+			className={`h-screen w-[250px] lg:w-[400px] bg-white fixed top-0 right-0 z-20 p-7 font-semibold transition-transform ease-in-out duration-300 ${
 				isBagOpen ? "translate-x-0" : "translate-x-full"
 			}`}
 		>

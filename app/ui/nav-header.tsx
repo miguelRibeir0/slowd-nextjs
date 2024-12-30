@@ -41,7 +41,7 @@ export function NavBar() {
 			>
 				<div className="w-32">
 					<span
-						className="font-bold text-xl italic cursor-pointer"
+						className="font-bold text-lg lg:text-xl italic cursor-pointer"
 						onClick={() => setIsMenuOpen(!isMenuOpen)}
 					>
 						Shop

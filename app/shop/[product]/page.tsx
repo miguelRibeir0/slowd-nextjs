@@ -24,7 +24,7 @@ export default async function ShopId({ params }: PageProps) {
 	}
 
 	return (
-		<div className="w-full flex mt-36 justify-center">
+		<div className="w-full flex lg:mt-36 justify-center items-center">
 			<ItemCard requestedItem={product} />
 		</div>
 	);
