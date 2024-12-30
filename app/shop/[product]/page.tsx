@@ -1,22 +1,21 @@
 import { getSpecificProduct } from "@/lib/requests";
 import { ItemCard } from "@/app/ui/shop/item-card";
 
-type PageProps = {
-	params: {
+interface PageProps {
+	params: Promise<{
 		product: string;
-	};
-};
+	}>;
+}
 
-function getId(product: string) {
+async function getId(params: Promise<{ product: string }>) {
+	const resolvedParams = await params;
 	// Accessing the url params and getting the id
-	const rightHyphen = product.lastIndexOf("-");
-	const id = product.slice(rightHyphen + 1); // +1 to remove the hyphen
-	return id;
+	const rightHyphen = resolvedParams.product.lastIndexOf("-");
+	return resolvedParams.product.slice(rightHyphen + 1); // +1 to remove the hyphen
 }
 
 export default async function ShopId({ params }: PageProps) {
-	const paramsHolder = await params;
-	const productId = getId(paramsHolder.product);
+	const productId = await getId(params);
 	const productArray = await getSpecificProduct(Number(productId));
 	const product = productArray[0];
 

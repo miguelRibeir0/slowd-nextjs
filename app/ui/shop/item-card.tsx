@@ -12,17 +12,17 @@ import {
 export function ItemCard({ requestedItem }: { requestedItem: Product }) {
 	return (
 		<div className="flex gap-x-20 mb-32">
-			<div className="h-[800px] overflow-y-scroll flex flex-col gap-y-5">
+			<div className="h-[650px] overflow-y-scroll flex flex-col gap-y-5">
 				<Image
 					src={requestedItem.image_url}
-					width={500}
-					height={500}
+					width={400}
+					height={400}
 					alt="product image"
 				/>
 				<Image
 					src={requestedItem.image_url_hover}
-					width={500}
-					height={500}
+					width={400}
+					height={400}
 					alt="product image"
 				/>
 			</div>
