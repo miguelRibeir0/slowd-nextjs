@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { Product } from "@/lib/definitions";
 import {
@@ -10,6 +11,26 @@ import {
 } from "@/components/ui/accordion";
 
 export function ItemCard({ requestedItem }: { requestedItem: Product }) {
+	const [quantity, setQuantity] = useState(1);
+
+	function addToCart(quantity: number) {
+		const existingCart = localStorage.getItem("cart");
+		const cart = existingCart ? JSON.parse(existingCart) : [];
+
+		const duplicate = cart.find(
+			(item: Product) => item.id === requestedItem.id,
+		);
+
+		if (!duplicate) {
+			cart.push({
+				...requestedItem,
+				quantity: quantity,
+			});
+
+			localStorage.setItem("cart", JSON.stringify(cart));
+		}
+	}
+
 	return (
 		<div className="flex flex-col w-full gap-x-20 lg:flex-row mb-16 lg:mb-32 justify-center">
 			<div className="h-[520px] lg:h-[650px] p-10 lg:p-0 overflow-y-scroll flex flex-col gap-y-5">
@@ -73,13 +94,15 @@ export function ItemCard({ requestedItem }: { requestedItem: Product }) {
 								type="number"
 								min={1}
 								max={10}
-								defaultValue={1}
+								value={quantity}
+								onChange={(e) => setQuantity(Number(e.target.value))}
 								className="h-fit w-10 border-black border-b-[1px] text-center"
 							/>
 						</div>
 						<button
 							className="bg-black text-white py-2 px-4 rounded-md w-full hover:bg-gray-800 mt-10 lg:mt-0"
 							type="button"
+							onClick={() => addToCart(quantity)}
 						>
 							Add to cart
 						</button>
