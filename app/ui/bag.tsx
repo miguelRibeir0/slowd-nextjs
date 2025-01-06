@@ -2,16 +2,8 @@
 
 import React from "react";
 import { BagItem } from "./bag-item";
-import { Product } from "@/lib/definitions";
+import { BagProps, CartItem } from "@/lib/definitions";
 import { useState, useEffect } from "react";
-
-interface BagProps {
-	isBagOpen: boolean;
-}
-
-interface CartItem extends Product {
-	quantity: number;
-}
 
 export const Bag = React.forwardRef<HTMLDivElement, BagProps>(function Bag(
 	{ isBagOpen },
@@ -29,13 +21,13 @@ export const Bag = React.forwardRef<HTMLDivElement, BagProps>(function Bag(
 		const newTotal = items.reduce((acc: number, item: CartItem) => {
 			return acc + Number(item.price) * item.quantity;
 		}, 0);
-		setTotal(newTotal);
+		setTotal(Number(newTotal.toFixed(2)));
 	}, []);
 
 	return (
 		<div
 			ref={ref}
-			className={`min-h-screen w-[250px] lg:w-[400px] bg-white fixed top-0 right-0 z-20 p-7 font-semibold transition-transform ease-in-out duration-300 ${
+			className={`w-[320px] h-screen lg:w-[450px] overflow-scroll bg-white fixed top-0 right-0 z-20 p-7 font-semibold transition-transform ease-in-out duration-300 ${
 				isBagOpen ? "translate-x-0" : "translate-x-full"
 			}`}
 		>

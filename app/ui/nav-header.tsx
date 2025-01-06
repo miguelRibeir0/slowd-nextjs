@@ -14,6 +14,14 @@ export function NavBar() {
 	const bagRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
+		const shouldOpenBag = sessionStorage.getItem("triggerBagOpen");
+		if (shouldOpenBag) {
+			setisBagOpen(true);
+			sessionStorage.removeItem("triggerBagOpen");
+		}
+	}, []);
+
+	useEffect(() => {
 		const handleClickOutside = (event: MouseEvent) => {
 			if (
 				// If the user clicks anywhere thats not the ref components it closes them
@@ -33,6 +41,7 @@ export function NavBar() {
 		// Removing on unmount
 		return () => document.removeEventListener("mousedown", handleClickOutside);
 	}, []);
+
 	return (
 		<>
 			<header

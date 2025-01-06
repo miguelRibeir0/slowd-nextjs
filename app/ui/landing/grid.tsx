@@ -9,12 +9,12 @@ export function Grid() {
 					<source src="/studio_video.mp4" type="video/mp4" />
 				</video>
 			</div>
-			<div className="h-[800px] w-full flex justify-start">
+			<div className="h-[800px] w-full flex justify-start relative">
 				<Image
 					src={"/image-3.webp"}
 					alt="test"
-					width={500}
-					height={500}
+					width={1000}
+					height={800}
 					className="w-full h-full object-cover"
 					priority
 				/>
@@ -23,8 +23,8 @@ export function Grid() {
 				<Image
 					src={"/image-0.webp"}
 					alt="test"
-					width={500}
-					height={500}
+					width={1000}
+					height={800}
 					className="w-full h-full object-cover"
 					priority
 				/>
@@ -36,20 +36,18 @@ export function Grid() {
 				<Image
 					src={"/image-1.webp"}
 					alt="test"
-					width={500}
-					height={500}
+					width={1000}
+					height={800}
 					className="w-full h-full object-cover"
-					priority
 				/>
 			</div>
 			<div className="h-[800px] w-full flex justify-start">
 				<Image
 					src={"/image-2.webp"}
 					alt="test"
-					width={500}
-					height={500}
+					width={1000}
+					height={800}
 					className="w-full h-full object-cover"
-					priority
 				/>
 			</div>
 		</div>

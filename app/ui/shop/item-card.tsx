@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Product } from "@/lib/definitions";
+import { Product, CartItem } from "@/lib/definitions";
 import {
 	Accordion,
 	AccordionContent,
@@ -12,19 +12,21 @@ import {
 
 export function ItemCard({ requestedItem }: { requestedItem: Product }) {
 	const [quantity, setQuantity] = useState(1);
+	const [size, setSize] = useState("M");
 
-	function addToCart(quantity: number) {
+	function addToCart() {
 		const existingCart = localStorage.getItem("cart");
 		const cart = existingCart ? JSON.parse(existingCart) : [];
 
 		const duplicate = cart.find(
-			(item: Product) => item.id === requestedItem.id,
+			(item: CartItem) => item.id === requestedItem.id && item.size === size,
 		);
 
 		if (!duplicate) {
 			cart.push({
 				...requestedItem,
 				quantity: quantity,
+				size: size,
 			});
 
 			localStorage.setItem("cart", JSON.stringify(cart));
@@ -87,7 +89,7 @@ export function ItemCard({ requestedItem }: { requestedItem: Product }) {
 							</AccordionItem>
 						</Accordion>
 					</div>
-					<div className="flex flex-col lg:flex-row gap-x-10 lg:items-center lg:mt-10">
+					<div className="flex flex-col lg:flex-row gap-x-10 gap-y-5 lg:items-center lg:mt-10">
 						<div className="flex items-start gap-x-2">
 							<p>Quantity: </p>
 							<input
@@ -95,14 +97,33 @@ export function ItemCard({ requestedItem }: { requestedItem: Product }) {
 								min={1}
 								max={10}
 								value={quantity}
-								onChange={(e) => setQuantity(Number(e.target.value))}
+								onChange={(e) => setQuantity(parseInt(e.target.value, 10))}
 								className="h-fit w-10 border-black border-b-[1px] text-center"
 							/>
 						</div>
+						<div className="flex items-center gap-x-2">
+							<p>Size: </p>
+							<select
+								className="border-black bg-white border-b-[1px] text-center p-1 bg-transparent"
+								value={size}
+								onChange={(e) => setSize(e.target.value)}
+							>
+								<option value="S">S</option>
+								<option value="M">M</option>
+								<option value="L">L</option>
+								<option value="XL">XL</option>
+							</select>
+						</div>
+					</div>
+					<div className="lg:mt-10">
 						<button
 							className="bg-black text-white py-2 px-4 rounded-md w-full hover:bg-gray-800 mt-10 lg:mt-0"
 							type="button"
-							onClick={() => addToCart(quantity)}
+							onClick={() => {
+								addToCart();
+								sessionStorage.setItem("triggerBagOpen", "true");
+								location.reload();
+							}}
 						>
 							Add to cart
 						</button>
