@@ -29,7 +29,7 @@ export function Grid() {
 					priority
 				/>
 			</div>
-			<div className="h-[800px] w-full flex justify-start">
+			<div className="h-[700px] lg:h-[800px] w-full flex justify-center items-center">
 				<Caroussel />
 			</div>
 			<div className="h-[800px] w-full flex justify-start">
